@@ -1,11 +1,6 @@
 # VigilEye
 Deteccao de fadiga em tempo real para motoristas, com visao computacional.
 
-## Screenshot / Demo
-![Demo placeholder](./assets/demo-placeholder.png)
-
-> Substitua esta imagem por um screenshot ou GIF de uma execucao real.
-
 ## O Que O Sistema Detecta
 - Fechamento prolongado dos olhos com Eye Aspect Ratio (EAR)
 - Contagem de piscadas e taxa de piscadas por minuto
