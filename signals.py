@@ -92,7 +92,7 @@ class FatigueSignalAnalyzer:
         self.blink_count = 0
 
         self._eyes_closed = False
-        self._closed_frames = 0
+        self._closed_since: float | None = None
 
         self._yawn_started_at: float | None = None
         self._yawn_latched = False
@@ -166,12 +166,15 @@ class FatigueSignalAnalyzer:
         currently_closed = ear_logic < self._ear_threshold_dynamic
         opened_with_margin = ear_logic > (self._ear_threshold_dynamic + config.BLINK_EAR_DELTA)
         blink_event = self._eyes_closed and opened_with_margin
-        self._eyes_closed = currently_closed
+        # So volta a "aberto" depois da margem. Sem isso, um quadro parado entre os
+        # dois limites fazia a piscada sumir da conta e o indice subir a toa.
+        self._eyes_closed = currently_closed or (self._eyes_closed and not opened_with_margin)
 
-        if currently_closed:
-            self._closed_frames += 1
-        else:
-            self._closed_frames = 0
+        # Em segundos, e nao em quadros, para o alarme nao depender do FPS da camera.
+        if not currently_closed:
+            self._closed_since = None
+        elif self._closed_since is None:
+            self._closed_since = now_sec
 
         if blink_event:
             self.blink_count += 1
@@ -212,7 +215,10 @@ class FatigueSignalAnalyzer:
         else:
             self._head_drop_started_at = None
 
-        prolonged_eye_closure = self._closed_frames >= config.EYES_CLOSED_CONSEC_FRAMES
+        prolonged_eye_closure = (
+            self._closed_since is not None
+            and (now_sec - self._closed_since) >= config.EYES_CLOSED_MIN_SECONDS
+        )
 
         return SignalsSnapshot(
             ear=ear,

@@ -1,4 +1,4 @@
-
+timestamp_iso,score,nivel,rosto_detectado,olhos_fechados_prolongado,baixa_taxa_piscadas,bocejo,cabeca_caida,ear,mar,pitch_graus,piscadas_por_min
 2026-03-25T09:51:03,0.00,NORMAL,1,0,0,0,0,0.2877,0.0000,0.00,0.00
 2026-03-25T09:51:03,0.00,NORMAL,1,0,0,0,0,0.3316,0.0000,7.99,0.00
 2026-03-25T09:51:04,0.00,NORMAL,1,0,0,0,0,0.0846,0.0000,0.69,0.00

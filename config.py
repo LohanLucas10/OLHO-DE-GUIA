@@ -1,4 +1,4 @@
-﻿PROJECT_NAME = "VigilEye"
+PROJECT_NAME = "VigilEye"
 TAGLINE = "Real-time fatigue detection for drivers, powered by computer vision."
 
 # Camera / runtime
@@ -16,7 +16,7 @@ REFINE_LANDMARKS = True
 
 # Eye closure / blink
 EAR_THRESHOLD = 0.22
-EYES_CLOSED_CONSEC_FRAMES = 18
+EYES_CLOSED_MIN_SECONDS = 0.6
 BLINK_EAR_DELTA = 0.02
 LOW_BLINKS_PER_MINUTE = 10
 BLINK_WINDOW_SECONDS = 60
